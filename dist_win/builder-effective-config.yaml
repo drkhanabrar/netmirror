@@ -1,0 +1,21 @@
+directories:
+  output: dist_win
+  buildResources: build
+appId: app.netmirror.desktop
+productName: NetMirror
+files:
+  - filter:
+      - main.js
+      - preload.js
+      - renderer_bootstrap.js
+      - assets/**/*
+      - package.json
+win:
+  icon: assets/icon.png
+  target:
+    - target: portable
+      arch:
+        - x64
+        - arm64
+  artifactName: NetMirror-v${version}-win-${arch}.${ext}
+electronVersion: 45.8.3

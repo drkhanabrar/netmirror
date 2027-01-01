@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+release/
+build/
+*.exe
+*.blockmap
+*.msi
+*.zip
+*.log
+*.bak
+*.jks
+*.keystore
+.env
+.env.*
+Thumbs.db
+.DS_Store
