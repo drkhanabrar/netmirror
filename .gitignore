@@ -1,24 +1,30 @@
-node_modules/
-dist_win/
+# Build and cache outputs
+build/
 dist/
+dist_win/
 out/
 release/
-build/
-*.exe
-*.blockmap
-*.msi
-*.zip
-*.log
-*.bak
-*.jks
-*.keystore
-.env
-.env.*
-Thumbs.db
-.DS_Store
-
-# Added build/backup ignores
+node_modules/
 *.apk
 *.apks
 *.aab
 *.dex
+*.exe
+*.blockmap
+*.msi
+*.zip
+
+# Keystores & sensitive credentials
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# Logs, backups, and OS temp files
+*.log
+*.bak
+.DS_Store
+Thumbs.db

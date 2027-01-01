@@ -7636,7 +7636,7 @@
         };
 
         titleEl.textContent = ctx.title;
-        subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' â€¢ ' + escapeHtml(ctx.year) : '') + '</span>';
+        subEl.innerHTML = '<span class="nm-ott-ico">' + getOttIconSvg(ott) + '</span><span>' + (isSeries ? 'Series' : 'Movie') + (ctx.year ? ' • ' + escapeHtml(ctx.year) : '') + '</span>';
 
         let streamState = null;
         let selQIdx = 0;
@@ -8126,12 +8126,12 @@
         if (odmTab === 'episodes' && hasEps) {
           panelEl.innerHTML = eps.map(function (epItem, idx) {
             const tImg = base ? (base + '/dl/' + encodeURIComponent(epItem.id) + '/poster.jpg') : (epItem.poster || '');
-            const epLbl = (epItem.epNum || ('E' + (idx + 1))) + (epItem.epTitle ? ' â€¢ ' + epItem.epTitle : '');
+            const epLbl = (epItem.epNum || ('E' + (idx + 1))) + (epItem.epTitle ? ' • ' + epItem.epTitle : '');
             return '<div class="nm-odm-ep-card" data-odm-ep="' + escapeHtml(epItem.id) + '">' +
               '<div class="nm-odm-ep-thumb"><img src="' + escapeHtml(tImg) + '" alt=""><div class="nm-odm-ep-play">' + ICONS.play + '</div></div>' +
               '<div style="flex:1;min-width:0;">' +
                 '<div style="font-size:14px;font-weight:700;color:var(--nm-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(epLbl) + '</div>' +
-                '<div style="font-size:12px;color:var(--nm-subtext);margin-top:3px;">' + escapeHtml((epItem.runtime || 'Episode') + ' â€¢ ' + (epItem.qualityLabel || 'HD') + ' â€¢ ' + formatBytesHuman(epItem.downloadedBytes)) + '</div>' +
+                '<div style="font-size:12px;color:var(--nm-subtext);margin-top:3px;">' + escapeHtml((epItem.runtime || 'Episode') + ' • ' + (epItem.qualityLabel || 'HD') + ' • ' + formatBytesHuman(epItem.downloadedBytes)) + '</div>' +
                 (epItem.desc ? '<div style="font-size:12px;color:var(--nm-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + escapeHtml(epItem.desc) + '</div>' : '') +
               '</div>' +
             '</div>';
@@ -8340,8 +8340,8 @@
       const nextBtn = el.querySelector('#nm-op-next');
 
       el.querySelector('#nm-op-title').textContent = item.seriesTitle || item.title || 'Offline Playback';
-      el.querySelector('#nm-op-meta-ep').textContent = (item.type === 'series' && item.epNum) ? (item.epNum + ' â€¢ ') : '';
-      el.querySelector('#nm-op-meta-rest').textContent = (item.qualityLabel || 'HD') + ' â€¢ ' + (item.audioLabel || 'Audio') + ' â€¢ Offline';
+      el.querySelector('#nm-op-meta-ep').textContent = (item.type === 'series' && item.epNum) ? (item.epNum + ' • ') : '';
+      el.querySelector('#nm-op-meta-rest').textContent = (item.qualityLabel || 'HD') + ' • ' + (item.audioLabel || 'Audio') + ' • Offline';
       playBtn.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       vid.playbackRate = 1.0;
 
@@ -8422,18 +8422,18 @@
           menuList.innerHTML = speeds.map(function (sp) {
             const on = Math.abs(vid.playbackRate - sp) < 0.05;
             return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-sp="' + sp + '">' +
-              '<span>' + (on ? 'â–¶ ' : '') + (sp === 1 ? 'Normal (1x)' : sp + 'x') + '</span></button>';
+              '<span>' + (on ? '▶ ' : '') + (sp === 1 ? 'Normal (1x)' : sp + 'x') + '</span></button>';
           }).join('');
           menuList.querySelectorAll('[data-sp]').forEach(function (b) {
             b.onclick = function () { vid.playbackRate = Number(b.getAttribute('data-sp')); renderOpMenu(); };
           });
         } else if (curMenuTab === 'subs') {
           menuHdr.textContent = 'Subtitle Settings';
-          let html = '<button type="button" class="nm-op-menu-opt' + (!ccEnabled ? ' active' : '') + '" data-subidx="-1"><span>' + (!ccEnabled ? 'â–¶ ' : '') + 'Off</span></button>';
+          let html = '<button type="button" class="nm-op-menu-opt' + (!ccEnabled ? ' active' : '') + '" data-subidx="-1"><span>' + (!ccEnabled ? '▶ ' : '') + 'Off</span></button>';
           subTrackList.forEach(function (st, idx) {
             const on = ccEnabled && activeSubIdx === idx;
             const lbl = (st && (st.label || st.lang)) || ('Subtitle ' + (idx + 1));
-            html += '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-subidx="' + idx + '"><span>' + (on ? 'â–¶ ' : '') + escapeHtml(lbl) + '</span></button>';
+            html += '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-subidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(lbl) + '</span></button>';
           });
           menuList.innerHTML = html;
           menuList.querySelectorAll('[data-subidx]').forEach(function (b) {
@@ -8457,7 +8457,7 @@
             menuList.innerHTML = hlsTracks.map(function (at, idx) {
               const on = idx === curAudioIdx;
               const nm = at.name || at.lang || ('Audio ' + (idx + 1));
-              return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-aidx="' + idx + '"><span>' + (on ? 'â–¶ ' : '') + escapeHtml(nm) + '</span></button>';
+              return '<button type="button" class="nm-op-menu-opt' + (on ? ' active' : '') + '" data-aidx="' + idx + '"><span>' + (on ? '▶ ' : '') + escapeHtml(nm) + '</span></button>';
             }).join('');
             menuList.querySelectorAll('[data-aidx]').forEach(function (b) {
               b.onclick = function () {
@@ -8467,7 +8467,7 @@
               };
             });
           } else {
-            menuList.innerHTML = '<button type="button" class="nm-op-menu-opt active"><span>â–¶ ' + escapeHtml(item.audioLabel || 'Original Audio') + '</span></button>';
+            menuList.innerHTML = '<button type="button" class="nm-op-menu-opt active"><span>▶ ' + escapeHtml(item.audioLabel || 'Original Audio') + '</span></button>';
           }
         }
       }
@@ -8646,7 +8646,7 @@
         ? 'Offline Ready'
         : (isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? (it.errorMsg || 'Failed') : (formatBytesHuman(it.speedBps || 0) + '/s'))));
       const subLine = isDone
-        ? ((it.qualityLabel || 'HD') + ' â€¢ ' + (it.audioLabel || 'Audio') + ' â€¢ ' + formatBytesHuman(downBytes))
+        ? ((it.qualityLabel || 'HD') + ' • ' + (it.audioLabel || 'Audio') + ' • ' + formatBytesHuman(downBytes))
         : (formatBytesHuman(downBytes) + (totalBytes > 0 ? ' / ' + formatBytesHuman(totalBytes) : '') + ' (' + pct + '%)');
       return { isActive, isPaused, isWaitNet, isErr, isDone, totalBytes, downBytes, remBytes, pct, speedText, subLine };
     }
@@ -8658,7 +8658,7 @@
       card.classList.toggle('expanded', isExp);
       card.classList.toggle('selected', isSel);
       const chk = card.querySelector('.nm-dl-chk');
-      if (chk) chk.textContent = isSel ? 'âœ“' : '';
+      if (chk) chk.textContent = isSel ? '✓' : '';
       const ctrls = card.querySelector('.nm-dl-card-ctrls');
       if (ctrls) {
         ctrls.style.display = selectionMode ? 'none' : 'flex';
@@ -8682,7 +8682,7 @@
       if (kvs && kvs.length >= 3) {
         kvs[0].textContent = formatBytesHuman(st.downBytes);
         kvs[1].textContent = st.totalBytes > 0 ? formatBytesHuman(st.remBytes) : 'Estimating...';
-        kvs[2].textContent = st.isWaitNet ? (it.errorMsg || 'Waiting for network') : (st.isPaused ? 'Paused' : (st.isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s â€¢ ' + formatEtaHuman(it.etaSec))));
+        kvs[2].textContent = st.isWaitNet ? (it.errorMsg || 'Waiting for network') : (st.isPaused ? 'Paused' : (st.isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))));
       }
     }
 
@@ -8769,7 +8769,7 @@
           '<div class="nm-dl-drawer"><div class="nm-dl-drawer-inner"><div class="nm-dl-drawer-grid">' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Downloaded</span><span class="nm-dl-kv-v">' + escapeHtml(formatBytesHuman(downBytes)) + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Remaining</span><span class="nm-dl-kv-v">' + escapeHtml(totalBytes > 0 ? formatBytesHuman(remBytes) : 'Estimating...') + '</span></div>' +
-            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s â€¢ ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
+            '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Speed &amp; ETA</span><span class="nm-dl-kv-v">' + escapeHtml(isWaitNet ? (it.errorMsg || 'Waiting for network') : (isPaused ? 'Paused' : (isErr ? 'Error' : (formatBytesHuman(it.speedBps || 0) + '/s • ' + formatEtaHuman(it.etaSec))))) + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Quality</span><span class="nm-dl-kv-v">' + escapeHtml(it.qualityLabel || 'HD') + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Language</span><span class="nm-dl-kv-v">' + escapeHtml(it.audioLabel || 'Original') + '</span></div>' +
             '<div class="nm-dl-kv"><span class="nm-dl-kv-k">Platform</span><span class="nm-dl-kv-v"><span class="nm-ott-ico">' + getOttIconSvg(it.ott) + '</span></span></div>' +
@@ -8779,7 +8779,7 @@
         const statCls = it.status === 'downloading' ? 'nm-dl-speed-badge' : (isWaitNet ? 'nm-dl-wait-badge' : '');
         card.innerHTML =
           '<div class="nm-dl-card-main">' +
-            '<div class="nm-dl-chk">' + (isSel ? 'âœ“' : '') + '</div>' +
+            '<div class="nm-dl-chk">' + (isSel ? '✓' : '') + '</div>' +
             '<img class="nm-dl-card-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" onerror="this.src=\'' + escapeHtml(it.poster || '') + '\'">' +
             '<div class="nm-dl-card-body">' +
               '<div class="nm-dl-card-title">' + escapeHtml(it.title || 'Untitled') + '</div>' +
@@ -8866,7 +8866,7 @@
       if (sub) {
         const doneCount = list.filter(function (i) { return i.status === 'completed'; }).length;
         const activeCount = list.filter(function (i) { return i.status === 'downloading'; }).length;
-        if (activeCount > 0) sub.textContent = activeCount + ' downloading â€¢ ' + doneCount + ' offline';
+        if (activeCount > 0) sub.textContent = activeCount + ' downloading • ' + doneCount + ' offline';
         else if (doneCount > 0) sub.textContent = doneCount + ' downloaded for offline play';
         else sub.textContent = 'Offline movies & series';
       }
@@ -9134,7 +9134,7 @@
       const heroPoster = base ? (base + '/dl/' + encodeURIComponent(hero.id) + '/poster.jpg') : (hero.poster || '');
       const heroTitle = hero.seriesTitle || hero.title || 'Offline Title';
       const heroType = hero.type === 'series' ? 'SERIES' : 'FILM';
-      const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' â€¢ ');
+      const heroMeta = [hero.year, hero.qualityLabel, hero.audioLabel, formatBytesHuman(hero.downloadedBytes)].filter(Boolean).join(' • ');
 
       function cardHtml(it) {
         const imgSrc = base ? (base + '/dl/' + encodeURIComponent(it.id) + '/poster.jpg') : (it.vPoster || it.poster || '');
@@ -9659,6 +9659,101 @@
       ui.appendChild(t1);
       ui.appendChild(lbl);
       ui.appendChild(note);
+      const verifyBox = document.createElement('div');
+      verifyBox.id = 'nm-verify-box';
+      verifyBox.style.cssText = 'display:none;margin-top:12px;max-width:340px;width:90%;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);text-align:center;';
+
+      const verifyMsg = document.createElement('div');
+      verifyMsg.style.cssText = 'font-size:12px;color:rgba(255,255,255,0.88);margin-bottom:8px;line-height:1.35;';
+      verifyMsg.textContent = 'Stuck? Copy this link, open it in Chrome to finish security verification, then come back and tap Check Now.';
+
+      const verifyInput = document.createElement('input');
+      verifyInput.id = 'nm-verify-url-input';
+      verifyInput.type = 'text';
+      verifyInput.readOnly = true;
+      verifyInput.style.cssText = 'width:100%;box-sizing:border-box;padding:6px 8px;margin-bottom:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:#0f0f12;color:#fff;font-size:11px;';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.id = 'nm-verify-copy-btn';
+      copyBtn.style.cssText = 'margin:2px 4px;padding:8px 14px;border:none;border-radius:999px;background:#e50914;color:#fff;font-size:12px;font-weight:700;cursor:pointer;';
+      copyBtn.textContent = 'Copy Verify Link';
+      copyBtn.onclick = function () {
+        const u = window.__NM_LAST_VERIFY_URL__ || verifyInput.value || '';
+        if (!u) return;
+        window.__NM_VERIFY_MANUAL_WAIT__ = true;
+        verifyInput.value = u;
+        const done = function () { copyBtn.textContent = 'Copied! Paste in Chrome'; };
+        const fallbackCopy = function () {
+          try {
+            verifyInput.focus();
+            verifyInput.select();
+            document.execCommand('copy');
+            done();
+          } catch (e) {
+            copyBtn.textContent = 'Hold box above to copy';
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(u).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      };
+
+      const checkNowBtn = document.createElement('button');
+      checkNowBtn.type = 'button';
+      checkNowBtn.id = 'nm-verify-check-btn';
+      checkNowBtn.style.cssText = 'margin:2px 4px;padding:8px 14px;border:1px solid rgba(255,255,255,0.25);border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;cursor:pointer;';
+      checkNowBtn.textContent = 'Check Now';
+      checkNowBtn.onclick = function () {
+        stopped = false;
+        updateLoaderProgress('Checking verification status...', 90);
+        try { pollVerify(); } catch (e) {}
+      };
+
+      verifyBox.appendChild(verifyMsg);
+      verifyBox.appendChild(verifyInput);
+            const openChromeBtn = document.createElement('a');
+      openChromeBtn.id = 'nm-verify-chrome-btn';
+      openChromeBtn.target = '_blank';
+      openChromeBtn.rel = 'noopener noreferrer';
+      openChromeBtn.style.cssText = 'display:inline-block;margin:2px 4px;padding:8px 14px;border:none;border-radius:999px;background:#1a73e8;color:#fff;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;';
+      openChromeBtn.textContent = 'Open in Chrome';
+      openChromeBtn.onclick = function (ev) {
+        const u = window.__NM_LAST_VERIFY_URL__ || verifyInput.value || '';
+        if (!u) { ev.preventDefault(); return; }
+        window.__NM_VERIFY_MANUAL_WAIT__ = true;
+        if (window.NetMirrorNative && typeof window.NetMirrorNative.openExternalUrl === 'function') {
+          ev.preventDefault();
+          try { window.NetMirrorNative.openExternalUrl(u); } catch (e) {}
+          return;
+        }
+        try {
+          const parsed = new URL(u);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            const scheme = parsed.protocol.replace(':', '');
+            openChromeBtn.href = 'intent://' + parsed.host + parsed.pathname + parsed.search + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+          } else {
+            ev.preventDefault();
+          }
+        } catch (e) {
+          ev.preventDefault();
+        }
+      };
+
+      verifyBox.appendChild(copyBtn);
+      verifyBox.appendChild(openChromeBtn);
+      verifyBox.appendChild(checkNowBtn);
+
+      window.__NM_SHOW_VERIFY_BOX__ = function () {
+        const vb = document.getElementById('nm-verify-box');
+        const vi = document.getElementById('nm-verify-url-input');
+        if (vi && window.__NM_LAST_VERIFY_URL__) vi.value = window.__NM_LAST_VERIFY_URL__;
+        if (vb) vb.style.display = 'block';
+      };
+
+      ui.appendChild(verifyBox);
       ui.appendChild(retryBtn);
       ui.appendChild(updLoaderBtn);
       loader.appendChild(cv);
@@ -9693,6 +9788,11 @@
     let activeIframe = null;
     function triggerVerificationHit() {
       const targetUrl = buildVerifyUrl();
+      window.__NM_LAST_VERIFY_URL__ = targetUrl;
+      try {
+        const vi = document.getElementById('nm-verify-url-input');
+        if (vi && !window.__NM_VERIFY_MANUAL_WAIT__) vi.value = targetUrl;
+      } catch (e) {}
       // Primary HTTP GET reaches subdomain even if subsequent 301 ad target is blocked/throttled
       try {
         fetch(targetUrl, {
@@ -9741,20 +9841,21 @@
       if (stopped) return;
       const elapsedSec = Math.max(0, Math.floor((Date.now() - bypassStartTs) / 1000));
       const pct = Math.min(96, Math.max(4, Math.round((elapsedSec / 36) * 100)));
+      if (elapsedSec >= 6 && typeof window.__NM_SHOW_VERIFY_BOX__ === 'function') { window.__NM_SHOW_VERIFY_BOX__(); }
       if (elapsedSec >= 1) {
         updateLoaderProgress('Activating session (' + elapsedSec + 's)...', pct);
       }
-      if (elapsedSec >= 12 && !rehitAt12Done && rehitCount < 6) {
+      if (elapsedSec >= 12 && !rehitAt12Done && rehitCount < 6 && !window.__NM_VERIFY_MANUAL_WAIT__) {
         rehitAt12Done = true;
         rehitCount++;
         triggerVerificationHit();
       }
-      if (elapsedSec >= 24 && !rehitAt24Done && rehitCount < 6) {
+      if (elapsedSec >= 24 && !rehitAt24Done && rehitCount < 6 && !window.__NM_VERIFY_MANUAL_WAIT__) {
         rehitAt24Done = true;
         rehitCount++;
         triggerVerificationHit();
       }
-      if (elapsedSec >= 48) {
+      if (elapsedSec >= 48 && !window.__NM_VERIFY_MANUAL_WAIT__) {
         stopBypassTimers();
         try { document.cookie = 'addhash=; path=/; max-age=0'; } catch (e) {}
         let retryCount = 0;
@@ -9871,12 +9972,12 @@
     pop.innerHTML = `
       <div id="nm-profile-backdrop"></div>
       <div id="nm-profile-card">
-        <button type="button" id="nm-profile-close" aria-label="Close">&#x2715;</button>
+        <button type="button" id="nm-profile-close" aria-label="Close">✕</button>
         <div class="nm-app-icon-box" style="width:82px;height:82px;border-radius:20px;margin-bottom:16px;">
           <img src="${NM_APP_ICON_URI}" alt="NetMirror" />
         </div>
         <div id="nm-profile-title">Netmirror Activated Successfully</div>
-        <div id="nm-profile-sub">&#x2713; Active &#x2022; v${NM_VERSION} (${NM_CHANNEL})</div>
+        <div id="nm-profile-sub">✓ Active • v${NM_VERSION} (${NM_CHANNEL})</div>
       </div>
     `;
     document.body.appendChild(pop);
@@ -9954,7 +10055,6 @@
   function setupProfileClickHook() {
     if (window.__NM_PROFILE_HOOKED__) return;
     window.__NM_PROFILE_HOOKED__ = true;
-      window.__NM_OPEN_PROFILE_POPUP__ = openProfilePopup;
     document.addEventListener('click', function (e) {
       const acc = e.target.closest('.account');
       if (!acc) return;
@@ -10073,13 +10173,13 @@
       const row = document.createElement('div');
       row.className = 'nm-hist-row';
       const typeLabel = it.type === 'series' ? 'Series' : 'Movie';
-      const extraPart = it.extra ? ' â€¢ ' + escapeHtml(it.extra) : '';
+      const extraPart = it.extra ? ' • ' + escapeHtml(it.extra) : '';
       const timeStr = new Date(it.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       row.innerHTML = `
         <img class="nm-hist-thumb" src="${escapeHtml(it.poster)}" loading="lazy" alt="" onerror="this.src='${escapeHtml(it.vPoster)}'">
         <div class="nm-hist-meta">
           <div class="nm-hist-title">${escapeHtml(it.title)}</div>
-          <div class="nm-hist-sub">${typeLabel}${extraPart} â€¢ ${timeStr}</div>
+          <div class="nm-hist-sub">${typeLabel}${extraPart} • ${timeStr}</div>
         </div>
         <div class="nm-chevron">${ICONS.chevRight}</div>
       `;
@@ -10111,7 +10211,7 @@
       card.className = 'nm-grid-card';
       card.innerHTML = `
         <img src="${escapeHtml(it.vPoster || it.poster)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.src='${escapeHtml(it.poster)}'">
-        <button type="button" class="nm-grid-remove" aria-label="Remove">âœ•</button>
+        <button type="button" class="nm-grid-remove" aria-label="Remove">✕</button>
       `;
       card.querySelector('.nm-grid-remove').addEventListener('click', function (e) {
         e.stopPropagation();
@@ -10317,7 +10417,7 @@
     const apkSize = (window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb)
       ? window.NetMirrorNative.getApkSizeMb()
       : '';
-    const sizeText = apkSize ? ' â€¢ ' + apkSize : '';
+    const sizeText = apkSize ? ' • ' + apkSize : '';
 
     // Main Settings Screen (Matches photo_1_2026-11-28_22-13-26.jpg + requested section order)
     const settingsDiv = document.createElement('div');
@@ -10732,7 +10832,7 @@
           </div>
           <div class="nm-vq-compare-card">
             <img class="nm-vq-compare-img" src="${NM_QUALITY_COMPARE_URI}" alt="480p vs 720p vs 1080p Visual Quality Comparison" />
-            <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) â€¢ 720p (Medium) â€¢ 1080p (High)</div>
+            <div class="nm-vq-compare-cap">Resolution Comparison: 480p (Low) • 720p (Medium) • 1080p (High)</div>
           </div>
         </div>
 
@@ -10780,7 +10880,7 @@
           <div class="nm-info-name">NetMirror</div>
           <div class="nm-info-ver-row">
             <span class="nm-info-ver-text">Version ${NM_VERSION} (Build ${NM_BUILD})</span>
-            <span class="nm-pill-badge">âœ“ ${NM_CHANNEL}</span>
+            <span class="nm-pill-badge">✓ ${NM_CHANNEL}</span>
           </div>
         </div>
 
@@ -10831,7 +10931,7 @@
             <div class="nm-item-text">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="nm-item-title" style="margin-bottom:0;">NetMirror v${NM_VERSION}</span>
-                <span class="nm-pill-badge green">âœ“ Installed</span>
+                <span class="nm-pill-badge green">✓ Installed</span>
               </div>
               <div class="nm-item-subtitle" id="nm-installed-sub" style="margin-top:4px;">Currently active build on this device${sizeText}</div>
             </div>
@@ -10976,7 +11076,7 @@
             <div class="nm-item-vsep"></div>
             <div class="nm-item-text">
               <div class="nm-item-title">S-Button</div>
-              <div class="nm-item-subtitle" id="nm-sbutton-status">Off â€” Floating settings icon is hidden</div>
+              <div class="nm-item-subtitle" id="nm-sbutton-status">Off — Floating settings icon is hidden</div>
             </div>
             <label class="nm-switch">
               <input type="checkbox" id="nm-sbutton-toggle">
@@ -11100,7 +11200,7 @@
                 <span>Menu</span>
                 <span class="nm-preview-cc-badge">CC</span>
               </div>
-              <div class="nm-preview-row active">â–¶ Off</div>
+              <div class="nm-preview-row active">▶ Off</div>
               <div class="nm-preview-row">English</div>
               <div class="nm-preview-row">Hindi</div>
             </div>
@@ -11601,7 +11701,7 @@
       const sub = document.getElementById('nm-installed-sub');
       if (sub && window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb) {
         const mb = window.NetMirrorNative.getApkSizeMb();
-        sub.textContent = 'Currently active build on this device' + (mb ? ' â€¢ ' + mb : '');
+        sub.textContent = 'Currently active build on this device' + (mb ? ' • ' + mb : '');
       }
       openSubpage('nm-sub-updates');
       fetchLatestGitHubRelease();
@@ -11638,7 +11738,7 @@
       const advSubLbl = document.getElementById('nm-adv-assistive-sub');
       if (advSubLbl) advSubLbl.textContent = enabled ? 'Floating S-Button: On' : 'Floating S-Button: Off';
       const stLbl = document.getElementById('nm-sbutton-status');
-      if (stLbl) stLbl.textContent = enabled ? 'On â€” Floating settings icon visible on screen' : 'Off â€” Floating settings icon is hidden';
+      if (stLbl) stLbl.textContent = enabled ? 'On — Floating settings icon visible on screen' : 'Off — Floating settings icon is hidden';
       const toggle = document.getElementById('nm-sbutton-toggle');
       if (toggle) toggle.checked = enabled;
     }
@@ -11699,8 +11799,8 @@
       if (betaWrap) betaWrap.style.display = on ? '' : 'none';
       if (betaStatus) {
         betaStatus.textContent = on
-          ? 'On â€” Beta features section unlocked below'
-          : 'Off â€” Enable to access upcoming beta features';
+          ? 'On — Beta features section unlocked below'
+          : 'Off — Enable to access upcoming beta features';
       }
     }
     function setBetaEnabled(on) {
@@ -11846,7 +11946,7 @@
       const hubSub = document.getElementById('nm-si-lg-sub');
       if (hubSub) {
         hubSub.textContent = lgOn
-          ? ('Selected elements â€¢ Size ' + cfg.size + ' â€¢ Depth ' + cfg.depth.toFixed(2))
+          ? ('Selected elements • Size ' + cfg.size + ' • Depth ' + cfg.depth.toFixed(2))
           : 'Off (Tap to enable & customize)';
       }
       const blurRow = document.getElementById('nm-btn-si-blur');
@@ -11862,9 +11962,9 @@
       if (blurLockMsg) blurLockMsg.classList.toggle('show', lgOn);
       if (dockLockMsg) dockLockMsg.classList.toggle('show', lgOn);
       const blurSub = document.getElementById('nm-si-blur-sub');
-      if (blurSub) blurSub.textContent = lgOn ? 'Off â€¢ Disabled while Liquid Glass is On' : ('Blur ' + getBlurIntensityPx() + 'px â€¢ Transparency ' + getTransparencyPct() + '%');
+      if (blurSub) blurSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getBlurIntensityPx() + 'px • Transparency ' + getTransparencyPct() + '%');
       const dockSub = document.getElementById('nm-si-dock-sub');
-      if (dockSub) dockSub.textContent = lgOn ? 'Off â€¢ Disabled while Liquid Glass is On' : ('Blur ' + getDockBlurIntensityPx() + 'px â€¢ Transparency ' + getDockTransparencyPct() + '%');
+      if (dockSub) dockSub.textContent = lgOn ? 'Off • Disabled while Liquid Glass is On' : ('Blur ' + getDockBlurIntensityPx() + 'px • Transparency ' + getDockTransparencyPct() + '%');
 
       lgSliderDefs.forEach(function (d) {
         const inp = document.getElementById(d.id);
@@ -12326,7 +12426,7 @@
               <div class="nm-upd-circle ok">${ICONS.check}</div>
               <div class="nm-item-text">
                 <div class="nm-item-title" style="font-size:15.5px;">You're on the latest version</div>
-                <div class="nm-item-subtitle" style="margin-top:4px;">Latest GitHub release: ${escapeHtml(latestTag)} â€¢ Checked ${escapeHtml(formatLastChecked(nowTs))}</div>
+                <div class="nm-item-subtitle" style="margin-top:4px;">Latest GitHub release: ${escapeHtml(latestTag)} • Checked ${escapeHtml(formatLastChecked(nowTs))}</div>
               </div>
               <div class="nm-retry-btn" id="nm-upd-recheck-inline">CHECK</div>
             </div>
@@ -13561,7 +13661,7 @@
         if (epRow) {
           const epNum = epRow.getAttribute('data-ep_num') || '';
           const epTitle = epRow.querySelector('.ep-title')?.textContent?.trim() || '';
-          extra = [epNum, epTitle].filter(Boolean).join(' â€¢ ');
+          extra = [epNum, epTitle].filter(Boolean).join(' • ');
         }
       }
       NMLibrary.addHistory({
@@ -15144,5 +15244,3 @@
     document.addEventListener('DOMContentLoaded', ensureBackdropEl, { once: true });
   }
 })();
-
-
