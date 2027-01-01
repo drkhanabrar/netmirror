@@ -16,3 +16,9 @@ build/
 .env.*
 Thumbs.db
 .DS_Store
+
+# Added build/backup ignores
+*.apk
+*.apks
+*.aab
+*.dex
